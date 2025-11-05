@@ -3,7 +3,7 @@ function getValidMoves([x, y]) {
         [x + 2, y + 1],
         [x + 2, y - 1],
         [x - 2, y - 1],
-        [x - 2, y,+ 1],
+        [x - 2, y + 1],
         [x + 1, y - 2],
         [x + 1, y + 2],
         [x - 1, y + 2],
@@ -19,7 +19,7 @@ function knightMoves(start, end) {
         return [start];
     }
 
-    const queue = [start];
+    const queue = [[start]];
     const visited = new Set();
     visited.add(start.toString());
 
@@ -34,8 +34,8 @@ function knightMoves(start, end) {
                 visited.add(moveKey);
                 const newPath = [...path, move];
 
-                if (start[0] === end[0] && start[1] === end[1]) {
-                    console.log(`You went to ${newPath.length - 1}. Here is your path`);
+                if (move[0] === end[0] && move[1] === end[1]) {
+                    console.log(`You made it in ${newPath.length - 1} moves! Here is your path:`);
 
                     newPath.forEach((step) => console.log(`[${step}]`));
                     return newPath;
@@ -45,3 +45,5 @@ function knightMoves(start, end) {
         }
     }
 }
+
+knightMoves([3,3],[4,3]);
